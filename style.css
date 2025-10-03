@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #111;
+}
+
+/* ✅ Yeh sirf desktop/laptop ke liye gap dega */
+@media (min-width: 1024px) {
+    body {
+        padding: 10px 0;   /* upar aur neeche 60px ka gap */
+        box-sizing: border-box;
+        height: 110vh;
+    }
+}
+
+
+#calculator {
+    font-family: Arial, sans-serif;
+    background-color: hsl(0, 0%, 15%);
+    border-radius: 15px;
+    max-width: 500px;
+    width: 95%;
+    overflow: hidden;
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+}
+
+/* ✅ Responsive display */
+#display {
+    width: 100%;
+    min-height: 70px;                     /* mobile ke liye height */
+    height: clamp(60px, 12vh, 100px);     /* auto resize height */
+    padding: 10px 15px;
+    font-size: clamp(1.5rem, 6vw, 3rem);  /* text auto-resize */
+    line-height: 1.3;
+    text-align: right;
+    border: none;
+    background-color: hsl(0, 0%, 20%);
+    color: white;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Keys grid */
+#keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    aspect-ratio: 1 / 1;                  /* always square */
+    border-radius: 50%;
+    border: none;
+    background-color: hsl(0, 0%, 30%);
+    color: #fff;
+    font-size: clamp(1.2rem, 4vw, 2rem); /* responsive text */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: hsl(0, 0%, 40%);
+}
+button:active {
+    background-color: hsl(0, 0%, 60%);
+}
+
+/* Operator buttons */
+#operator {
+    background-color: hsl(35, 100%, 55%);
+}
+#operator:hover {
+    background-color: hsl(35, 100%, 65%);
+}
+#operator:active {
+    background-color: hsl(35, 100%, 45%);
+}
